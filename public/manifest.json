@@ -1,0 +1,16 @@
+{
+  "name": "Nikhilraj J — Full Stack Developer",
+  "short_name": "Nikhilraj J",
+  "description": "Full Stack MERN Developer Portfolio",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0B0B0F",
+  "theme_color": "#0B0B0F",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

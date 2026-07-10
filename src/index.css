@@ -1,0 +1,152 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  scroll-behavior: auto;
+}
+
+:root {
+  --color-bg: #0b0b0f;
+  --color-bg-soft: #101015;
+  --color-surface: #15151b;
+  --color-surface-light: #1b1b22;
+  --color-ink: #ffffff;
+  --color-ink-muted: #a1a1aa;
+  --color-ink-faint: #6b6b75;
+  --color-line: rgba(245, 158, 11, 0.14);
+}
+
+/* Light mode is an refined "ivory" companion palette — the gold accent,
+   type scale, and layout stay identical; only surfaces and text invert.
+   This keeps a single considered design rather than a generic light swap. */
+html.light {
+  --color-bg: #f7f5f1;
+  --color-bg-soft: #f0ede6;
+  --color-surface: #ffffff;
+  --color-surface-light: #f4f1ea;
+  --color-ink: #17171c;
+  --color-ink-muted: #55555f;
+  --color-ink-faint: #8a8a93;
+  --color-line: rgba(194, 118, 10, 0.18);
+}
+
+html {
+  background: var(--color-bg);
+  transition: background 0.4s ease;
+}
+
+body {
+  @apply bg-bg text-ink font-body antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(245, 158, 11, 0.25);
+  color: #fff;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #0b0b0f;
+}
+::-webkit-scrollbar-thumb {
+  background: #2a2a33;
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #f59e0b;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid #f59e0b;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@layer components {
+  .container-px {
+    @apply px-6 sm:px-10 lg:px-20;
+  }
+
+  .section-pad {
+    @apply py-24 sm:py-32;
+  }
+
+  .glass {
+    background: rgba(21, 21, 27, 0.55);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(245, 158, 11, 0.12);
+  }
+
+  .glass-panel {
+    @apply glass rounded-2xl shadow-glass;
+  }
+
+  .eyebrow {
+    @apply font-mono text-xs tracking-[0.25em] uppercase text-gold/80;
+  }
+
+  .btn-primary {
+    @apply relative inline-flex items-center gap-2 rounded-full bg-gold px-7 py-3.5 font-body text-sm font-semibold text-bg transition-transform duration-300 hover:-translate-y-0.5 active:translate-y-0;
+    box-shadow: 0 10px 30px -8px rgba(245, 158, 11, 0.55);
+  }
+
+  .btn-ghost {
+    @apply relative inline-flex items-center gap-2 rounded-full border border-line px-7 py-3.5 font-body text-sm font-semibold text-ink transition-all duration-300 hover:border-gold/60 hover:bg-gold/5 hover:-translate-y-0.5;
+  }
+
+  .glow-border {
+    position: relative;
+  }
+  .glow-border::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: conic-gradient(from 0deg, #f59e0b, transparent 30%, transparent 70%, #f59e0b);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: spin 6s linear infinite;
+    pointer-events: none;
+  }
+
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .text-gradient-gold {
+    background: linear-gradient(120deg, #fbbf24 0%, #f59e0b 45%, #c2760a 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .noise-overlay {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.03;
+    z-index: 40;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
